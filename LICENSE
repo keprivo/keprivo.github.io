@@ -1,0 +1,11 @@
+Copyright (c) 2026 Keprivo. All rights reserved.
+
+This repository contains the public website for the Keprivo Android app and
+the compiled app package offered for download. No licence is granted to copy,
+modify, redistribute, sell, reverse engineer or create derivative works from
+the Keprivo name, logo, design, website code, screenshots or app, except that
+you may download and install the app for your own personal use.
+
+Third-party components keep their own licences:
+- GSAP (https://gsap.com/standard-license) and Lenis (MIT), in /vendor
+- Plus Jakarta Sans (SIL Open Font License), in /fonts

@@ -1,5 +1,7 @@
 # Keprivo website
 
+Copyright (c) 2026 Keprivo. All rights reserved. See LICENSE. The app's source code is not part of this repository.
+
 Static site, no build step. Open `index.html` through any web server (a plain double-click works for most of it, but the preloader memory and downloads behave best over http).
 
 Preview locally:
