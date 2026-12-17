@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Keprivo: your private life, beautifully organized</title>
+<meta name="description" content="Keprivo is a fully offline Android vault for your IDs, cards, policies and emergency details. Encrypted on your phone. No internet. No accounts.">
+<meta name="theme-color" content="#2F121E">
+<meta property="og:title" content="Keprivo: your private life, beautifully organized">
+<meta property="og:description" content="A fully offline, encrypted Android vault. No internet. No accounts.">
+<link rel="icon" type="image/png" href="assets/logo.png">
+<link rel="preload" href="fonts/plus_jakarta_sans_extrabold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body>
+
+<div id="preloader" aria-hidden="true">
+  <div class="pl-inner">
+    <svg viewBox="0 0 108 108"><path class="pl-k" fill="none" stroke="#F2D675" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" d="M40,34 L40,74 M40,56 L58,36 M46,54 L60,74"/></svg>
+    <div class="pl-word">Keprivo</div>
+  </div>
+  <div class="pl-count"><span id="plNum">0</span></div>
+  <div class="pl-bar" id="plBar"></div>
+</div>
+<div id="curtain"><img src="assets/logo.png" alt=""></div>
+<div id="progress"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor cursor-dot" id="cDot"></div>
+<div class="cursor cursor-ring" id="cRing"><span id="cText"></span></div>
+<canvas id="burst"></canvas>
+<div class="toast" id="toast" role="status"></div>
+
+<div id="menu" aria-hidden="true">
+  <nav>
+    <a href="#story"><small>01</small>How it works</a>
+    <a href="#try"><small>02</small>Try it</a>
+    <a href="#features"><small>03</small>Features</a>
+    <a href="#offline"><small>04</small>Privacy</a>
+    <a href="#faq"><small>05</small>FAQ</a>
+    <a href="#download" class="menu-dl"><small>↓</small>Download app</a>
+  </nav>
+</div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" data-cursor="hover"><img src="assets/logo.png" alt="" width="34" height="34">Keprivo</a>
+  <nav class="nav-links" id="navLinks" aria-label="Sections">
+    <i id="navPill"></i>
+    <a href="#story" data-cursor="hover"><span>How it works</span></a>
+    <a href="#try" data-cursor="hover"><span>Try it</span></a>
+    <a href="#features" data-cursor="hover"><span>Features</span></a>
+    <a href="#offline" data-cursor="hover"><span>Privacy</span></a>
+    <a href="#faq" data-cursor="hover"><span>FAQ</span></a>
+  </nav>
+  <div class="nav-end">
+    <a class="btn btn-primary btn-sm magnetic" href="#download" data-cursor="hover"><i class="fill"></i>Download app</a>
+    <button class="burger" id="menuBtn" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-scramble>100% offline Android vault</span>
+      <h1 id="heroTitle" aria-label="Your private life, beautifully organized.">
+        <span class="line">Your private life,</span>
+        <span class="line">beautifully <em>organized.</em></span>
+      </h1>
+      <p class="lede" data-hero>Keep your IDs, cards, policies and emergency details in one calm place. Encrypted on your phone. No internet. No accounts. Nothing ever leaves your device.</p>
+      <div class="hero-cta" data-hero>
+        <a class="btn btn-primary btn-xl magnetic" href="#download" data-cursor="hover"><i class="fill"></i>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download app</a>
+        <a class="btn btn-ghost btn-xl magnetic" href="#try" data-cursor="hover"><i class="fill"></i>Try the lock screen</a>
+      </div>
+      <div class="hero-meta" data-hero><span><i></i>Free</span><span><i></i>Android 6.0+</span><span><i></i>4 MB</span><span><i></i>English · हिन्दी · తెలుగు</span></div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="float-chip chip-a" data-depth="40"><b>✓</b>Fully encrypted</div>
+      <div class="float-chip chip-b" data-depth="70"><b>✈</b>Works offline</div>
+      <div class="float-chip chip-c" data-depth="55"><b>♥</b>ICE on lock screen</div>
+      <div class="phone" id="heroPhone">
+        <div class="phone-body">
+          <div class="phone-screen">
+            <span class="phone-cam"></span>
+            <img src="assets/lock.webp" alt="Keprivo lock screen with PIN keypad" id="hp1">
+            <img src="assets/today.webp" alt="Keprivo Today dashboard" id="hp2" style="opacity:0">
+          </div>
+        </div>
+        <div class="phone-glare"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll</span></div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track" id="mq">
+    <span>Passport <i>✦</i> Aadhaar <i>✦</i> PAN <i>✦</i> Driving licence <i>✦</i> Insurance <i>✦</i> Cards <i>✦</i> Bank <i>✦</i> Vehicle <i>✦</i> Emergency card <i>✦</i></span>
+    <span>Passport <i>✦</i> Aadhaar <i>✦</i> PAN <i>✦</i> Driving licence <i>✦</i> Insurance <i>✦</i> Cards <i>✦</i> Bank <i>✦</i> Vehicle <i>✦</i> Emergency card <i>✦</i></span>
+  </div>
+</div>
+<div class="marquee2" aria-hidden="true">
+  <div class="marquee-track" id="mq2">
+    <span>Encrypted <i>●</i> Offline <i>●</i> No accounts <i>●</i> No tracking <i>●</i> Yours alone <i>●</i> </span>
+    <span>Encrypted <i>●</i> Offline <i>●</i> No accounts <i>●</i> No tracking <i>●</i> Yours alone <i>●</i> </span>
+  </div>
+</div>
+
+<section class="story" id="story">
+  <div class="story-pin" id="storyPin">
+    <div class="story-text" id="storyText">
+      <div class="story-dots" id="storyDots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      <article class="story-step">
+        <span class="num">01 / LOCK</span><h3>Locks the moment you leave.</h3>
+        <p>A private PIN guards the door. Too many wrong tries and the vault locks with a growing timer. Or tap the fingerprint key for a faster way in.</p>
+        <span class="tag">Escalating lockouts · Biometric unlock</span>
+        <img class="step-shot" src="assets/lock.webp" alt="Lock screen" loading="lazy">
+      </article>
+      <article class="story-step">
+        <span class="num">02 / TODAY</span><h3>Everything, in one calm place.</h3>
+        <p>Open Keprivo and see how your vault looks today: a health score, quick actions, what needs attention and a daily security tip.</p>
+        <span class="tag">Your daily dashboard</span>
+        <img class="step-shot" src="assets/today.webp" alt="Today dashboard" loading="lazy">
+      </article>
+      <article class="story-step">
+        <span class="num">03 / ORGANIZE</span><h3>Categories at a glance.</h3>
+        <p>Identity, cards, banks, vehicle, insurance. Colour-blocked tiles show how many records you keep in each, one tap away.</p>
+        <span class="tag">Smart templates for every document</span>
+        <img class="step-shot" src="assets/bento.webp" alt="Category tiles" loading="lazy">
+      </article>
+      <article class="story-step">
+        <span class="num">04 / REMIND</span><h3>Never miss a renewal.</h3>
+        <p>Set an expiry date and Keprivo reminds you before it lapses, with local notifications and countdowns. Even when you are offline.</p>
+        <span class="tag">Passport · Insurance · Licence</span>
+        <img class="step-shot" src="assets/tracker.webp" alt="Expiry tracker" loading="lazy">
+      </article>
+      <article class="story-step">
+        <span class="num">05 / EMERGENCY</span><h3>Ready when it matters.</h3>
+        <p>Add blood group, allergies and emergency contacts. Show them on the lock screen so first responders can help, without unlocking anything else.</p>
+        <span class="tag">ICE card · One-tap call</span>
+        <img class="step-shot" src="assets/ice.webp" alt="Emergency ICE card" loading="lazy">
+      </article>
+    </div>
+    <div class="story-phone">
+      <div class="phone" id="storyPhone">
+        <div class="phone-body"><div class="phone-screen" id="storyScreen">
+          <span class="phone-cam"></span>
+          <img src="assets/lock.webp" alt="">
+          <img src="assets/today.webp" alt="">
+          <img src="assets/bento.webp" alt="">
+          <img src="assets/tracker.webp" alt="">
+          <img src="assets/ice.webp" alt="">
+        </div></div>
+        <div class="phone-glare"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section try" id="try">
+  <div class="wrap try-grid">
+    <div class="try-copy">
+      <span class="eyebrow" data-scramble>Try it yourself</span>
+      <h2 data-split>Unlock the real thing.</h2>
+      <p class="lede" data-reveal>This is Keprivo's actual lock screen. Tap the keys. Enter a wrong PIN to see how it reacts, or use the fingerprint key.</p>
+      <div class="hintbox" data-reveal><b>Demo PIN</b><span class="pins"><i>2</i><i>5</i><i>8</i><i>0</i></span></div>
+      <ul class="try-list" data-reveal>
+        <li>5 wrong tries lock the vault with a countdown</li>
+        <li>Each lockout is longer than the last</li>
+        <li>After unlocking, tap the bottom tabs to explore</li>
+      </ul>
+      <button class="btn btn-ghost" id="relock" data-cursor="hover" style="opacity:0;pointer-events:none"><i class="fill"></i>Lock again</button>
+    </div>
+    <div class="try-stage">
+      <div class="try-glow"></div>
+      <div class="phone demo" id="demoPhone">
+        <div class="phone-body"><div class="phone-screen demo-screen" id="demoScreen">
+          <span class="phone-cam"></span>
+          <div class="app-view" id="appView">
+            <img src="assets/today.webp" alt="Today">
+            <img src="assets/locker.webp" alt="Locker">
+            <img src="assets/safety.webp" alt="Safety">
+            <img src="assets/reminders.webp" alt="Reminders">
+            <img src="assets/me.webp" alt="Me">
+            <div class="app-tabs" id="appTabs"><button aria-label="Today"></button><button aria-label="Locker"></button><button aria-label="Safety"></button><button aria-label="Reminders"></button><button aria-label="Me"></button><span class="tab-hint"></span></div>
+          </div>
+          <div class="lock-view" id="lockView">
+            <img class="d-logo" src="assets/logo.png" alt="">
+            <div class="d-brand">Keprivo</div>
+            <div class="d-title">Welcome back</div>
+            <div class="d-sub">Enter your PIN to open your vault</div>
+            <div class="d-dots" id="dDots"><i class="d-dot"></i><i class="d-dot"></i><i class="d-dot"></i><i class="d-dot"></i></div>
+            <div class="d-slot"><div class="d-msg" id="dMsg"></div><div class="d-load" id="dLoad"><i></i>Opening your vault…</div></div>
+            <div class="d-pad" id="dPad">
+              <button class="d-key" data-k="1">1</button><button class="d-key" data-k="2">2</button><button class="d-key" data-k="3">3</button>
+              <button class="d-key" data-k="4">4</button><button class="d-key" data-k="5">5</button><button class="d-key" data-k="6">6</button>
+              <button class="d-key" data-k="7">7</button><button class="d-key" data-k="8">8</button><button class="d-key" data-k="9">9</button>
+              <button class="d-key fp" data-k="fp" aria-label="Use fingerprint"><svg viewBox="0 0 24 24" fill="none" stroke="#6b2640" stroke-width="1.8" stroke-linecap="round"><path d="M12 11v3.5c0 2 .5 3.6 1.5 5"/><path d="M8.5 14.5c0 2.2.4 4 1.3 5.6"/><path d="M15.5 12c0-2-1.6-3.5-3.5-3.5S8.5 10 8.5 12"/><path d="M5.5 12a6.5 6.5 0 0113 0c0 2.4.3 4.6 1.2 6.5"/><path d="M5.2 16.5c-.2-1.5-.2-3 .3-4.5"/></svg></button>
+              <button class="d-key" data-k="0">0</button>
+              <button class="d-key" data-k="del" aria-label="Backspace"><svg viewBox="0 0 24 24" fill="none" stroke="#1c1c18" stroke-width="1.8" stroke-linejoin="round"><path d="M9 5h10a2 2 0 012 2v10a2 2 0 01-2 2H9l-6-7z"/><path d="M13 10l4 4m0-4l-4 4" stroke-linecap="round"/></svg></button>
+            </div>
+          </div>
+        </div></div>
+        <div class="phone-glare"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow" data-scramble>Features</span>
+      <h2 data-split>Built like a vault. Feels like a favourite app.</h2>
+      <p class="lede" data-reveal>Every detail is tuned for a private life that is easy to keep in order.</p>
+    </div>
+    <div class="bento" id="bento">
+      <div class="card c1" data-tilt>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div>
+        <h3>Encrypted on your phone</h3>
+        <p>Records and attachments are fully encrypted in the app's private storage. Fingerprint or PIN opens them. Nobody else holds a key.</p>
+        <div class="big"><div class="phone-body"><div class="phone-screen"><img src="assets/dark-locker.webp" alt="Locker in dark theme" loading="lazy"></div></div></div>
+      </div>
+      <div class="card c2" data-tilt>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0118 0M5.5 15a6 6 0 0113 0M8 18a3 3 0 018 0"/><path d="M4 4l16 16"/></svg></div>
+        <h3>No internet. Ever.</h3>
+        <p>The app asks for no network permission at all, so it physically cannot send your data anywhere.</p>
+      </div>
+      <div class="card c3" data-tilt>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8v5l3 2"/><circle cx="12" cy="13" r="8"/><path d="M9 2h6"/></svg></div>
+        <h3>Smart reminders</h3>
+        <p>Local alerts before documents expire, with countdowns and a renewal tracker.</p>
+      </div>
+      <div class="card c4" data-tilt>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
+        <h3>Smart templates</h3>
+        <p>Aadhaar, PAN, passport, policies and more, with the right fields ready.</p>
+      </div>
+      <div class="card c5" data-tilt>
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 21h14"/></svg></div>
+        <h3>Portable backups</h3>
+        <p>Export a protected .svault file and restore it any time.</p>
+      </div>
+      <div class="card c6" data-tilt>
+        <div class="ringwrap"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="r-bg"/><circle cx="50" cy="50" r="42" class="r-fg" id="ringFg"/></svg><b id="ringNum">0</b></div>
+        <h3>Vault health score</h3>
+        <p>Four quick checks tell you how well your vault is looked after.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="offline">
+  <canvas id="constellation" aria-hidden="true"></canvas>
+  <div class="orb" style="width:520px;height:520px;background:#7a2a49;left:-160px;top:-120px"></div>
+  <div class="orb" style="width:420px;height:420px;background:#fbde7c;right:-140px;bottom:-140px;opacity:.28"></div>
+  <div class="wrap" style="position:relative;z-index:2">
+    <span class="eyebrow" data-scramble>Privacy, by design</span>
+    <p class="scrub" id="scrub" style="margin-top:22px">Your documents never touch a server, because there is no server. No accounts, no cloud, no tracking. Just you and your phone.</p>
+    <div class="stats">
+      <div class="stat"><b data-count="0">0</b><span>servers holding your data</span></div>
+      <div class="stat"><b data-count="0">0</b><span>trackers or ad networks</span></div>
+      <div class="stat"><b data-count="0">0</b><span>internet permissions</span></div>
+      <div class="stat"><b data-count="60" data-suffix="+">0</b><span>relationship types, Mother to Maternal uncle</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="wrap gallery-head">
+    <span class="eyebrow" data-scramble>Inside the app</span>
+    <h2 data-split style="margin-top:14px">Light, dark and everything between.</h2>
+  </div>
+  <div class="g-track" id="gTrack">
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/today2.webp" alt="Today" loading="lazy"></div></div></div><figcaption>Today<small>Your daily dashboard</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/dark-locker.webp" alt="Locker dark" loading="lazy"></div></div></div><figcaption>Locker, dark<small>Search and filter everything</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/bento.webp" alt="Categories" loading="lazy"></div></div></div><figcaption>Categories<small>Colour-blocked at a glance</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/dark-safety.webp" alt="Safety dark" loading="lazy"></div></div></div><figcaption>Safety, dark<small>Your vault health score</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/dark-ice.webp" alt="ICE card dark" loading="lazy"></div></div></div><figcaption>Emergency card<small>One tap to call family</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/backup.webp" alt="Backup" loading="lazy"></div></div></div><figcaption>Backup Center<small>Portable .svault files</small></figcaption></figure>
+    <figure class="g-item"><div class="phone"><div class="phone-body"><div class="phone-screen"><img src="assets/dark-today.webp" alt="Today dark" loading="lazy"></div></div></div><figcaption>Today, dark<small>Easy on the eyes</small></figcaption></figure>
+  </div>
+</section>
+
+<section class="section" id="languages">
+  <div class="wrap lang-grid" id="langGrid">
+    <div>
+      <span class="eyebrow" data-scramble>Your language</span>
+      <h2 data-split style="margin:14px 0 18px">Speaks the way you do.</h2>
+      <p class="lede" data-reveal>Switch between English, हिन्दी and తెలుగు any time. Every screen, message and reminder follows.</p>
+      <div class="lang-tags" id="langTags" data-reveal><button class="on" data-l="0" data-cursor="hover">English</button><button data-l="1" data-cursor="hover">हिन्दी</button><button data-l="2" data-cursor="hover">తెలుగు</button></div>
+    </div>
+    <div class="lang-stage">
+      <div class="phone" id="langPhone">
+        <div class="phone-body"><div class="phone-screen" id="langScreen">
+          <span class="phone-cam"></span>
+          <img src="assets/today.webp" alt="Today in English">
+          <img src="assets/hi.webp" alt="Today in Hindi">
+          <img src="assets/te.webp" alt="Today in Telugu">
+        </div></div>
+        <div class="phone-glare"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="head"><span class="eyebrow" data-scramble>Questions</span><h2 data-split>Good to know.</h2></div>
+    <div class="faq-list" id="faqList">
+      <div class="faq"><button aria-expanded="false" data-cursor="hover">Is my data really offline?<span class="plus"></span></button><div class="ans"><p>Yes. Keprivo requests no internet permission, so it cannot send anything off your phone. Records and attachments live in the app's private storage, and Android cloud backup is switched off for it.</p></div></div>
+      <div class="faq"><button aria-expanded="false" data-cursor="hover">What if I forget my PIN?<span class="plus"></span></button><div class="ans"><p>Because nothing is stored on a server, nobody can reset it, not even us. Keep your PIN safe, and keep a backup file stored somewhere trusted.</p></div></div>
+      <div class="faq"><button aria-expanded="false" data-cursor="hover">How do backups work?<span class="plus"></span></button><div class="ans"><p>Create an encrypted .svault file from the Backup Center, protected by your own passphrase. Save it wherever you like and restore it on any phone running Keprivo.</p></div></div>
+      <div class="faq"><button aria-expanded="false" data-cursor="hover">What is the Emergency (ICE) card?<span class="plus"></span></button><div class="ans"><p>A small profile with blood group, allergies, insurance and emergency contacts. If you turn on "Show on lock screen", anyone holding your locked phone can open it. Add only what you are comfortable sharing.</p></div></div>
+      <div class="faq"><button aria-expanded="false" data-cursor="hover">Why do I install it from a file?<span class="plus"></span></button><div class="ans"><p>Keprivo is distributed directly as an APK for now. Android will ask you to allow installs from your browser or file manager. A Google Play release is planned.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="orb" style="width:520px;height:520px;background:#ffd9e4;left:-180px;top:-60px;opacity:.7"></div>
+  <div class="orb" style="width:460px;height:460px;background:#fbde7c;right:-160px;bottom:-100px;opacity:.55"></div>
+  <div class="wrap" style="position:relative">
+    <span class="eyebrow" data-scramble>Get Keprivo</span>
+    <h2 data-split>Take your vault with you.</h2>
+    <p class="lede" style="margin-inline:auto" data-reveal>Free for Android. Install in under a minute.</p>
+    <div style="margin-top:36px" data-reveal>
+      <a class="btn btn-primary btn-xl magnetic dl-main" id="dlBtn" href="downloads/Keprivo.apk" download="Keprivo.apk" data-cursor="hover"><i class="fill"></i><i class="prog"></i>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg><span class="lbl">Download app</span></a>
+      <div><span class="play-soon">Google Play · coming soon</span></div>
+    </div>
+    <div class="dl-card" data-reveal>
+      <div class="dl-top">
+        <div class="info"><img src="assets/logo.png" alt=""><div><b>Keprivo</b><span>Offline personal vault</span></div></div>
+        <a class="btn btn-dark btn-sm" style="background:var(--butter);color:var(--merlot)" href="downloads/Keprivo.apk" download="Keprivo.apk" data-cursor="hover">Download .apk</a>
+      </div>
+      <div class="dl-meta">
+        <div><small>Version</small><b>1.1</b></div>
+        <div><small>Size</small><b>4.2 MB</b></div>
+        <div><small>Needs</small><b>Android 6.0+</b></div>
+      </div>
+      <div class="hash"><span id="sha">SHA-256: 884b8dab18b06e87990dbd4082bac595046902101d0234287677afd19e61fe95</span><button id="copySha" data-cursor="hover">Copy</button></div>
+      <ol class="install" id="install" style="padding:0">
+        <li><b>1</b><span>Tap <strong>Download app</strong>, then open the file when it finishes.</span></li>
+        <li><b>2</b><span>If asked, allow <strong>Install unknown apps</strong> for your browser or file manager.</span></li>
+        <li><b>3</b><span>If Play Protect warns about a new app, choose <strong>Install anyway</strong>.</span></li>
+        <li><b>4</b><span>Open Keprivo, create your PIN and start your vault.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top" data-cursor="hover"><img src="assets/logo.png" alt="" width="34" height="34">Keprivo</a>
+      <nav aria-label="Footer"><a href="#features" data-cursor="hover">Features</a><a href="#faq" data-cursor="hover">FAQ</a><a href="privacy.html" data-transition data-cursor="hover">Privacy policy</a><a href="terms.html" data-transition data-cursor="hover">Terms of use</a><a href="mailto:keprivo.app@gmail.com?subject=Keprivo%20support" data-cursor="hover">Keprivo Support</a></nav>
+    </div>
+    <div class="giant" id="giant" aria-hidden="true">Keprivo</div>
+    <div class="fine"><span>© 2026 Keprivo. Powered by Gnanesh.</span><span>Made to keep your life private.</span></div>
+  </div>
+</footer>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
