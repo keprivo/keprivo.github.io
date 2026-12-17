@@ -1,3 +1,7 @@
+/*
+Copyright (c) 2026 Keprivo. All rights reserved.
+No licence or permission is granted to copy, download for reuse, modify, redistribute, sell, scrape, reverse engineer or create derivative works from this code, design, text, images or the Keprivo name and logo. Personal viewing and installing the app for your own use are the only permitted uses. Third-party libraries in /vendor and /fonts keep their own licences.
+*/
 /* Keprivo website. GSAP + ScrollTrigger + SplitText, Lenis, custom WebGL shader, canvas particles. */
 (function () {
   'use strict';
