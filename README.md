@@ -1,30 +1,32 @@
-# Keprivo website
+# Keprivo: free offline Android vault app
 
-Copyright (c) 2026 Keprivo. All rights reserved. See LICENSE. The app's source code is not part of this repository.
+**Website and download: https://keprivo.github.io**
 
-Static site, no build step. Open `index.html` through any web server (a plain double-click works for most of it, but the preloader memory and downloads behave best over http).
+Keprivo is a free, fully offline Android vault for your IDs, cards, policies, travel documents and emergency details. Everything is encrypted on your phone. The app has no internet permission, no accounts and no tracking.
 
-Preview locally:
+[**Download the app**](https://keprivo.github.io/#download) · [Privacy policy](https://keprivo.github.io/privacy.html) · [Terms of use](https://keprivo.github.io/terms.html) · [Watch the videos](https://keprivo.github.io/#watch)
 
-    python -m http.server 8765
+## What Keprivo does
+- Keep IDs, cards, bank details, insurance policies, vehicle papers and more in one private place.
+- Attach photos, PDFs and documents to any record (up to 10 MB each). Attachments are encrypted too.
+- Get reminders before a document expires.
+- Show an Emergency (ICE) card on the lock screen, if you choose to.
+- Unlock with a PIN or your fingerprint.
+- Export an encrypted `.svault` backup and restore it on a new phone with your own passphrase.
+- Available in English, Hindi (हिन्दी) and Telugu (తెలుగు).
 
-then open http://127.0.0.1:8765
+## Install
+Keprivo is distributed as an APK for now (Android 6.0 and above). Download it from the website, open the file, and allow installs from your browser or file manager when Android asks. A Google Play release is planned.
 
-## Publish
-Upload the whole folder to any static host (Netlify, Cloudflare Pages, GitHub Pages, Vercel). The download button points at `downloads/Keprivo.apk`.
+## Support the project
+Keprivo is free. If it helps you, you can donate from the app (Me, then Support Keprivo) or from the [website](https://keprivo.github.io/#donate). Donations are voluntary and non-refundable.
 
-## Updating the app download
-1. Build a new release APK.
-2. Replace `downloads/Keprivo.apk`.
-3. Update the version, size and SHA-256 in the Download section of `index.html`
-   (`certutil -hashfile downloads\Keprivo.apk SHA256`).
+## About this repository
+This repository contains only the website that is published at https://keprivo.github.io. The app's source code is not part of it.
 
-## Libraries (all vendored in `vendor/`, no CDN)
-- GSAP 3.15 with ScrollTrigger and SplitText (GSAP "no charge" standard license, free for commercial use)
-- Lenis 1.3 smooth scroll (MIT)
-- Custom WebGL fragment shader for the hero background (no library)
-- Plus Jakarta Sans (SIL OFL), taken from the app
+Copyright (c) 2026 Keprivo. All rights reserved. See [LICENSE](LICENSE).
 
-## Before going public
-- Contact email (keprivo.app@gmail.com) is set in index.html, privacy.html and terms.html.
-- The phone screenshots contain dummy test data.
+## Updating the website (maintainer notes)
+- Preview locally: `python -m http.server 8765`, then open http://127.0.0.1:8765
+- New app release: replace `downloads/Keprivo.apk`, then update the version, size and SHA-256 in the Download section of `index.html` (`certutil -hashfile downloads\Keprivo.apk SHA256`).
+- Libraries are vendored in `vendor/` (GSAP, Lenis; no CDN). Font: Plus Jakarta Sans (SIL OFL).
