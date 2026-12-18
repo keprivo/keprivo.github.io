@@ -399,7 +399,7 @@ main{overflow-x:clip}
 .dl-main.busy .fill{display:none}
 
 /* footer fill */
-.giant{background:linear-gradient(90deg,var(--butter) 0 50%,transparent 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
+.giant{padding-bottom:.22em;margin-bottom:-.22em;background:linear-gradient(90deg,var(--butter) 0 50%,transparent 50% 100%);background-size:200% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text}
 
 .phone-screen .lock-view img.d-logo{position:static;inset:auto;width:21cqw;height:21cqw;object-fit:contain;flex:none}
 
