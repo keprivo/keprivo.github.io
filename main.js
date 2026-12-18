@@ -571,13 +571,6 @@ No licence or permission is granted to copy, download for reuse, modify, redistr
     setTimeout(function () { cp.textContent = 'Copy'; }, 1800);
   });
 
-  var cu = $('#copyUpi');
-  if (cu) cu.addEventListener('click', function () {
-    var txt = $('#upiId').textContent;
-    (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function () { cu.textContent = 'Copied'; toast('UPI ID copied'); }, function () { toast('Select the UPI ID to copy it'); });
-    setTimeout(function () { cu.textContent = 'Copy'; }, 1800);
-  });
-
   function initNavPill() {
     var pill = $('#navPill');
     if (!pill || !HOME) return;
